@@ -6,6 +6,7 @@ Do not change the code, only use `uv add`.
 
 import numpy as np
 import yaml
+import
 from PIL import Image
 from rich.console import Console
 from rich.text import Text
