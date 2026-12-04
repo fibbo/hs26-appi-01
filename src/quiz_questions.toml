@@ -1,0 +1,501 @@
+# Quiz questions for slides 1 to 59.
+#
+# Each question is a [[questions]] block with these keys:
+#   slide       - slide number where the topic is explained
+#   question    - the question text
+#   code        - (optional) a code snippet shown above the question
+#   language    - (optional) language of the code for highlighting, default python
+#   choices     - the possible answers
+#   answer      - a string: exactly one answer is correct
+#                 a list: several answers are correct ("select all that apply")
+#   explanation - shown after the user answered
+
+[[questions]]
+slide = 9
+question = "An AI tool suggests a piece of code for your project. What should you do?"
+choices = [
+    "Make sure you understand the code before you use it",
+    "Copy and paste it, AI code is always correct",
+    "Never use AI tools for programming",
+    "Only use it if it is shorter than 10 lines",
+]
+answer = "Make sure you understand the code before you use it"
+explanation = "AI is a useful tool, but never just copy and paste code. Understand it!"
+
+[[questions]]
+slide = 16
+question = "Where are Python packages like numpy published?"
+choices = [
+    "On pypi.org, the Python Package Index",
+    "On python.org, together with Python itself",
+    "On github.com only",
+    "They come with every Python installation",
+]
+answer = "On pypi.org, the Python Package Index"
+explanation = "Packages are published on https://pypi.org. numpy does not come with Python (unlike math)."
+
+[[questions]]
+slide = 17
+question = "You run 'python3 -m pip install numpy' and get 'error: externally-managed-environment'. What does it mean?"
+choices = [
+    "The system Python is blocked on purpose, you should use an environment",
+    "numpy does not exist on PyPI",
+    "Your internet connection is broken",
+    "You need to run the command as administrator",
+]
+answer = "The system Python is blocked on purpose, you should use an environment"
+explanation = "Installing into the system Python is blocked on purpose. That is why we use environments."
+
+[[questions]]
+slide = 20
+question = "Why do we need environments?"
+choices = [
+    "Two programs may need different versions of the same library",
+    "Python code only runs inside an environment folder",
+    "Environments make Python code run faster",
+    "Without an environment you cannot import the math module",
+]
+answer = "Two programs may need different versions of the same library"
+explanation = "Each environment keeps its installed libraries in its own folder. Your code does not have to live inside the environment folder."
+
+[[questions]]
+slide = 21
+question = "Which of these can uv do?"
+choices = [
+    "Install and manage Python versions",
+    "Create projects and manage their packages and environments",
+    "Run and install tools published as Python packages",
+    "Replace Git for version control",
+]
+answer = [
+    "Install and manage Python versions",
+    "Create projects and manage their packages and environments",
+    "Run and install tools published as Python packages",
+]
+explanation = "uv is written in Rust and manages Python versions, tools, projects, packages and environments. It does not do version control."
+
+[[questions]]
+slide = 22
+question = "What does the option --no-package do in 'uv init --no-package'?"
+choices = [
+    "It creates a simple project with plain .py files you run with uv run",
+    "It creates a project without a pyproject.toml",
+    "It creates a project in src/<name>/ that is meant to be shared with others",
+    "It creates a project without installing Python",
+]
+answer = "It creates a simple project with plain .py files you run with uv run"
+explanation = "Without --no-package, uv (0.12 and newer) creates a package with the code in src/<name>/. We do not need that here."
+
+[[questions]]
+slide = 23
+question = "You run 'uv run main.py' for the first time in a new project. What happens?"
+choices = [
+    "uv creates the environment in the folder .venv and runs main.py in it",
+    "uv fails because you did not activate the environment first",
+    "uv installs main.py into the system Python",
+    "uv uploads main.py to PyPI",
+]
+answer = "uv creates the environment in the folder .venv and runs main.py in it"
+explanation = "The first uv run creates .venv. uv run always uses this environment, you do not have to activate anything."
+
+[[questions]]
+slide = 23
+question = "You cloned a project and the folder .venv is missing. Which command creates it again with exactly the same package versions?"
+choices = ["uv sync", "uv init", "uv add", "git pull"]
+answer = "uv sync"
+explanation = "uv sync recreates .venv from uv.lock with exactly the same versions. uv run also does this automatically."
+
+[[questions]]
+slide = 24
+question = "You run 'uv add requests'. Which files does uv change?"
+choices = ["pyproject.toml", "uv.lock", "main.py", ".gitignore"]
+answer = ["pyproject.toml", "uv.lock"]
+explanation = "uv add installs the package into .venv and records it in pyproject.toml and uv.lock."
+
+[[questions]]
+slide = 25
+question = "You run 'uv remove requests'. What happens to the packages that only requests needed (like urllib3)?"
+choices = [
+    "They are removed too",
+    "They stay installed in .venv",
+    "They move to the system Python",
+    "uv refuses to remove requests while they are installed",
+]
+answer = "They are removed too"
+explanation = "uv remove also removes packages that only this package needed. 'uv remove requests' uninstalls 5 packages."
+
+[[questions]]
+slide = 25
+question = "You removed numpy with 'uv remove numpy' and then run this. What do you get?"
+language = "bash"
+code = '''
+uv run python -c "import numpy"
+'''
+choices = [
+    "ModuleNotFoundError: No module named 'numpy'",
+    "Nothing, numpy is still imported from the cache",
+    "SyntaxError",
+    "uv installs numpy again automatically",
+]
+answer = "ModuleNotFoundError: No module named 'numpy'"
+explanation = "numpy is no longer in .venv, so Python cannot find the module."
+
+[[questions]]
+slide = 26
+question = "You use bash or zsh on macOS. Which command activates the environment of your project?"
+choices = [
+    "source .venv/bin/activate",
+    ".venv\\Scripts\\activate.bat",
+    "uv activate",
+    "python -m activate",
+]
+answer = "source .venv/bin/activate"
+explanation = "On macOS and Linux with bash/zsh it is 'source .venv/bin/activate'. You leave the environment again with 'deactivate'."
+
+[[questions]]
+slide = 29
+question = "VS Code shows the wrong Python at the bottom right. How do you fix it?"
+choices = [
+    "Command palette (Ctrl-Shift-P or Cmd-Shift-P) → Python: Select Interpreter → pick the one in .venv",
+    "Delete the .venv folder",
+    "Reinstall VS Code",
+    "Run git init",
+]
+answer = "Command palette (Ctrl-Shift-P or Cmd-Shift-P) → Python: Select Interpreter → pick the one in .venv"
+explanation = "Usually VS Code finds .venv by itself. If not, pick the interpreter in .venv by hand."
+
+[[questions]]
+slide = 33
+question = "What does this command do?"
+language = "bash"
+code = '''
+git config --global init.defaultBranch main
+'''
+choices = [
+    "New repositories start on a branch called main",
+    "It renames the current branch to main",
+    "It pushes the main branch to GitHub",
+    "It deletes all branches except main",
+]
+answer = "New repositories start on a branch called main"
+explanation = "This makes new repositories start on a branch called main, like on GitHub. You only need to do this once per computer."
+
+[[questions]]
+slide = 34
+question = "In which order do your changes move through Git?"
+choices = [
+    "Working directory → staging area → local repository → remote repository",
+    "Staging area → working directory → remote repository → local repository",
+    "Working directory → local repository → staging area → remote repository",
+    "Local repository → working directory → staging area → remote repository",
+]
+answer = "Working directory → staging area → local repository → remote repository"
+explanation = "git add moves changes to the staging area, git commit to the local repository, git push to the remote."
+
+[[questions]]
+slide = 34
+question = "Why does Git have a staging area?"
+choices = [
+    "So you can decide which changes belong together in one commit",
+    "It is a backup in case your computer crashes",
+    "It stores the changes of other people",
+    "It is where Git keeps deleted files",
+]
+answer = "So you can decide which changes belong together in one commit"
+explanation = "The staging area holds the changes you picked for the next commit."
+
+[[questions]]
+slide = 35
+question = "What is the hidden folder .git?"
+choices = [
+    "It holds the whole history of the repository",
+    "It holds the Python environment",
+    "It is a temporary folder you can delete any time",
+    "It holds your SSH keys",
+]
+answer = "It holds the whole history of the repository"
+explanation = "git init creates .git. Never delete or edit it by hand. uv init runs git init for you."
+
+[[questions]]
+slide = 36
+question = "git status lists a file as 'untracked'. What does that mean?"
+choices = [
+    "Git sees the file, but it is not part of the history yet",
+    "The file is ignored by Git",
+    "The file was deleted",
+    "The file is already committed",
+]
+answer = "Git sees the file, but it is not part of the history yet"
+explanation = "Untracked files are not in any commit yet. Run git status often, it tells you where you are."
+
+[[questions]]
+slide = 37
+question = "What is the difference between 'git add .' and 'git add main.py'?"
+choices = [
+    "'git add .' stages everything in the current folder, 'git add main.py' only this one file",
+    "'git add .' stages only hidden files",
+    "There is no difference",
+    "'git add .' also makes a commit",
+]
+answer = "'git add .' stages everything in the current folder, 'git add main.py' only this one file"
+explanation = "After staging, 'git commit -m \"...\"' saves the staged changes as a new commit."
+
+[[questions]]
+slide = 38
+question = "You staged your changes with git add. Which command shows them?"
+choices = ["git diff --staged", "git diff", "git log --oneline", "git status --diff"]
+answer = "git diff --staged"
+explanation = "git diff shows the changes that are not staged yet. git diff --staged shows the ones that are."
+
+[[questions]]
+slide = 38
+question = "In the output of git diff, what does a line starting with + mean?"
+choices = [
+    "The line was added",
+    "The line was removed",
+    "The line is unchanged",
+    "The line has a syntax error",
+]
+answer = "The line was added"
+explanation = "Lines starting with - were removed, lines starting with + were added."
+
+[[questions]]
+slide = 39
+question = "Which commit message is the best?"
+choices = [
+    "Add division to calculator",
+    "fix",
+    "wip",
+    "changes",
+]
+answer = "Add division to calculator"
+explanation = "Write messages that say what changed. Commit small and often: one commit per logical change."
+
+[[questions]]
+slide = 39
+question = "In the output of 'git log --oneline', which commit comes first?"
+choices = ["The newest commit", "The oldest commit", "The largest commit", "A random commit"]
+answer = "The newest commit"
+explanation = "git log shows the newest commit first, each with a short ID (hash)."
+
+[[questions]]
+slide = 40
+question = "Which of these should you NOT commit?"
+choices = [
+    ".venv",
+    "__pycache__",
+    "A .env file with your API key",
+    "pyproject.toml",
+    "uv.lock",
+]
+answer = [".venv", "__pycache__", "A .env file with your API key"]
+explanation = "Do not commit what can be recreated (.venv, __pycache__) and never commit secrets. pyproject.toml and uv.lock belong in Git."
+
+[[questions]]
+slide = 40
+question = "You pushed a password to GitHub by mistake. What is true?"
+choices = [
+    "Treat it as public. Deleting it later does not remove it from the history",
+    "Delete the file in a new commit and everything is fine",
+    "Nobody can see it if the repository has fewer than 10 commits",
+    "GitHub removes passwords automatically",
+]
+answer = "Treat it as public. Deleting it later does not remove it from the history"
+explanation = "Once a secret is pushed, treat it as public. Change the password."
+
+[[questions]]
+slide = 42
+question = "Your SSH key is a pair of two files. Which one do you give to GitHub?"
+choices = ["~/.ssh/id_ed25519.pub", "~/.ssh/id_ed25519", "Both files", "~/.ssh/known_hosts"]
+answer = "~/.ssh/id_ed25519.pub"
+explanation = "The public key (.pub) goes to GitHub. The private key (without .pub) never leaves your computer."
+
+[[questions]]
+slide = 42
+question = "You have two computers and five repositories. How many SSH keys do you need?"
+choices = ["2", "5", "10", "1"]
+answer = "2"
+explanation = "You need one key per computer. It works for all your repositories."
+
+[[questions]]
+slide = 44
+question = "In 'ssh-keygen -t ed25519 -C \"ada@example.com\"', what does -C do?"
+choices = [
+    "It adds a label to the key",
+    "It sets the type of the key",
+    "It sets the passphrase",
+    "It copies the key to GitHub",
+]
+answer = "It adds a label to the key"
+explanation = "-t ed25519 is the type of key, -C is a label. Use your email."
+
+[[questions]]
+slide = 46
+question = "You run 'ssh -T git@github.com' and get 'Permission denied (publickey)'. What is the most likely cause?"
+choices = [
+    "GitHub does not know your key, check that you added the .pub file",
+    "Your internet connection is broken",
+    "Git is not installed",
+    "You did not run git init",
+]
+answer = "GitHub does not know your key, check that you added the .pub file"
+explanation = "'Hi ada! ...' means it works. 'Permission denied (publickey)' means GitHub does not know your key."
+
+[[questions]]
+slide = 47
+question = "What does -u do in 'git push -u origin main'?"
+choices = [
+    "It remembers the target, so from now on 'git push' is enough",
+    "It updates all files before pushing",
+    "It undoes the last push",
+    "It uploads only untracked files",
+]
+answer = "It remembers the target, so from now on 'git push' is enough"
+explanation = "origin is the usual name for the remote repository. -u sets it up as the target of main."
+
+[[questions]]
+slide = 47
+question = "You create a new repository on GitHub to push an existing project. What should you do?"
+choices = [
+    "Leave README, .gitignore and license off, so it starts empty",
+    "Add a README, a .gitignore and a license",
+    "Clone it into your project folder first",
+    "Create a branch called master",
+]
+answer = "Leave README, .gitignore and license off, so it starts empty"
+explanation = "The repository should start empty. Then you connect your local repository with git remote add origin and push."
+
+[[questions]]
+slide = 48
+question = "Which statements about 'git clone' are true?"
+choices = [
+    "It downloads the whole repository, with its history, into a new folder",
+    "origin already points to where you cloned from",
+    "You should clone into a folder that is already a Git repository",
+    "It only downloads the newest version of the files, without history",
+]
+answer = [
+    "It downloads the whole repository, with its history, into a new folder",
+    "origin already points to where you cloned from",
+]
+explanation = "Clone into a normal folder, not into one that is already a Git repository. Later, git pull gets new commits."
+
+[[questions]]
+slide = 49
+question = "What is the everyday Git loop?"
+choices = [
+    "edit → git status → git add → git commit → git push",
+    "edit → git push → git commit → git add",
+    "git init → edit → git clone → git push",
+    "edit → git commit → git add → git status",
+]
+answer = "edit → git status → git add → git commit → git push"
+explanation = "Check with git status, stage with git add, save with git commit and upload with git push."
+
+[[questions]]
+slide = 49
+question = "Which command downloads new commits from the remote repository?"
+choices = ["git pull", "git push", "git clone", "git log"]
+answer = "git pull"
+explanation = "git push uploads new commits, git pull downloads them."
+
+[[questions]]
+slide = 53
+question = "Why should a bigger project follow a familiar structure?"
+choices = [
+    "Order is easier to maintain than chaos",
+    "It is easier for others to dive into the project",
+    "Python refuses to run code that is not in a src folder",
+    "It makes the code run faster",
+]
+answer = [
+    "Order is easier to maintain than chaos",
+    "It is easier for others to dive into the project",
+]
+explanation = "Small programs do not need a sophisticated structure, but bigger projects benefit from one."
+
+[[questions]]
+slide = 54
+question = "Which file tells others what the project is and how to get started?"
+choices = ["README", "LICENSE", "pyproject.toml", "uv.lock"]
+answer = "README"
+explanation = "README (usually Markdown) describes the project. LICENSE states the license, pyproject.toml and uv.lock list the dependencies."
+
+[[questions]]
+slide = 58
+question = "What does this print?"
+code = '''
+def addition(*args):
+    result = 0
+    for n in args:
+        result += n
+    return result
+
+print(addition(1, 2, 3, 4))
+'''
+choices = ["10", "1", "(1, 2, 3, 4)", "TypeError"]
+answer = "10"
+explanation = "*args collects any number of arguments. The loop adds all of them."
+
+[[questions]]
+slide = 58
+question = "What does this print?"
+code = '''
+def addition(*args):
+    result = 0
+    for n in args:
+        result += n
+    return result
+
+print(addition())
+'''
+choices = ["0", "None", "TypeError: missing argument", "An empty line"]
+answer = "0"
+explanation = "With no arguments, args is empty, the loop does not run and the function returns 0."
+
+[[questions]]
+slide = 59
+question = "Which of these calls return -8?"
+choices = [
+    "min(1, 2, -8)",
+    "min([1, 2, -8])",
+    "min((1, 2, -8))",
+    "min(-8)",
+]
+answer = ["min(1, 2, -8)", "min([1, 2, -8])", "min((1, 2, -8))"]
+explanation = "With one argument, min expects an iterable. min(-8) raises TypeError: 'int' object is not iterable."
+
+[[questions]]
+slide = 59
+question = "What does this print?"
+code = '''
+print(1, 2, 3, sep="-")
+'''
+choices = ["1-2-3", "1 2 3", "1-2-3-", "TypeError"]
+answer = "1-2-3"
+explanation = "print takes any number of objects and puts sep between them. sep must be given as a keyword argument."
+
+[[questions]]
+slide = 59
+question = "What does this print?"
+code = '''
+print(list(zip("ab", [1, 2, 3])))
+'''
+choices = [
+    "[('a', 1), ('b', 2)]",
+    "[('a', 1), ('b', 2), (None, 3)]",
+    "['a', 1, 'b', 2]",
+    "ValueError",
+]
+answer = "[('a', 1), ('b', 2)]"
+explanation = "zip combines the elements of the iterables. It stops when the shortest one is used up."
+
+[[questions]]
+slide = 59
+question = "What does this print?"
+code = '''
+print(max("apple", "banana", "cherry"))
+'''
+choices = ["cherry", "banana", "apple", "TypeError"]
+answer = "cherry"
+explanation = "With two or more arguments, max returns the largest of them. Strings are compared alphabetically."

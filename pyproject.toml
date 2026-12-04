@@ -9,5 +9,6 @@ dependencies = [
     "numpy>=2.5.5",
     "pillow>=13.0.0",
     "pyyaml>=6.0.4",
+    "questionary>=2.1.1",
     "rich>=15.0.0",
 ]

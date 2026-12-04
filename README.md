@@ -13,3 +13,14 @@ The slides can be found in the `slides` folder. The `src` folder contains all th
 The exercise requires the user to find and install the missing packages via `uv`. The output is 
 
 ![Mandelbrot Bild](mandelbrot.png)
+### Quiz
+
+A quiz about slides 1 to 59.
+Start it with
+
+```
+uv run src/quiz.py
+```
+
+Use `uv run src/quiz.py -n 10` for only 10 random questions.
+The questions are in `src/quiz_questions.toml`.
