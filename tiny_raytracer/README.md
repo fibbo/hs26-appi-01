@@ -1,49 +1,108 @@
 # Minimal Raytracer
 
-A basic Python version of [tinyraytracer](https://github.com/ssloy/tinyraytracer)
+A basic Python version of [tinyraytracer](https://github.com/ssloy/tinyraytracer).
 
 Physically based rendering is an approach that tries to render images by approximating/simulating the flow of light.
+
 ## Requirements
 
-This program only relies on the `requests` library
+The raytracer only uses the Python standard library.
+You only need [uv](https://docs.astral.sh/uv/), which uses the Python version and virtual environment of this repository.
 
-1. `requests` library (`pip install requests`)
+Run all commands below from inside the `tiny_raytracer` folder.
 
-Otherwise it works with built-ins and default libraries.
+## Running
+
+```
+uv run python tiny_raytracer.py
+```
+
+This prints the scene and renders it to `out.ppm` (400 x 200 pixels).
+You can open the image with Preview on macOS or any image viewer that supports PPM.
+
+The renderer only works once the `Vector` class is implemented.
+
+## Tests
+
+Run all tests:
+
+```
+uv run python -m unittest
+```
+
+Run the tests of a single file, for example the `Vector` tests:
+
+```
+uv run python test_vector.py
+```
+
+Run a single test:
+
+```
+uv run python -m unittest test_vector.VectorTests.test_addition
+```
+
+| Test file          | What it tests                                             |
+| ------------------ | --------------------------------------------------------- |
+| `test_vector.py`   | `Vector`                                                  |
+| `test_light.py`    | `Light`                                                   |
+| `test_material.py` | `Material`                                                |
+| `test_scene.py`    | `Sphere`, `Scene` and `read_scene` in `tiny_raytracer.py` |
+
+All tests depend on `Vector`, so they fail until it is implemented.
+
 ## Exercise
 
-There are several `TODO`s to be found in the code.
+There are `TODO`s in `vector.py` and `tiny_raytracer.py`.
 
-### `Vector`
-A good first step is to make the `Vector` test work. To run the unit tests on the `Vector` class simply run
+### Part 1: `Vector`
 
-```
-python test_vector.py
-```
+Implement the `Vector` class in `vector.py`.
+Each `TODO` names a method you have to write.
+Use `test_vector.py` to check your work.
+If everything works correctly, all tests succeed.
 
-and look at the output. If everything works correctly all tests will succeed.
+`study_groups.md` shows how to split this work between study groups.
 
-### `tiny_raytracer`
+### Part 2: Render the scene
 
-There are also `TODO` throughout this file.
+Once `Vector` works, run `tiny_raytracer.py` and look at `out.ppm`.
+The scene is built in code by `build_scene()`.
 
-1. Implement the classes `SceneBase`, `Scene`, `Light`, `Sphere`, `Material`
+### Part 3: Read the scene from a file
 
-### Classes
+Implement `read_scene()` in `tiny_raytracer.py`.
+It reads `scene.txt` and returns a `Scene`.
+The docstring of `read_scene()` describes the file format.
+Use `test_scene.py` to check your work.
 
-Here an overview of the classes used in `tiny_raytracer.py`
-#### `SceneBase`
+Then replace `build_scene()` with `read_scene("scene.txt")` in `main()`.
 
-Base class for all objects in the scene. It contains a `__str__` method and a `to_json` which all derived classes have to implement
-#### `Scene`
+## Classes
 
-A scene contains a list of `lights` and a list of `spheres`
+Here is an overview of the classes used in `tiny_raytracer.py`.
 
+### `SceneBase`
 
-#### `Lights`
+Base class for all objects in the scene.
+It defines `__str__`, `to_json` and `from_json`, which derived classes have to implement.
 
-A light is composed of a position (3D vector) and an intensity.
+### `Scene`
 
-#### `Spheres`
+A scene contains a list of `lights` and a list of `spheres`.
+It can be converted to and from JSON with `to_json` and `from_json`.
 
-A sphere is composed of a radius, a center (3D vector) and a material
+### `Light`
+
+A point light with a position (3D vector) and an intensity.
+
+### `Sphere`
+
+A sphere with a center (3D vector), a radius and a material.
+
+### `Material`
+
+A material has a name, a refractive index, an albedo (4D vector), a diffuse color (3D vector) and a specular exponent.
+The four albedo values weigh the diffuse, specular, reflected and refracted light.
+
+`Light`, `Sphere` and `Material` can be created either from their values, from a JSON string or from a dict.
