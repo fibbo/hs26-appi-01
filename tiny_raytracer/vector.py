@@ -2,34 +2,66 @@ import math
 
 
 class Vector:
-    # TODO: Implement constructor
+    def __init__(self, *components):
+        self.components = list(components)
 
-    # TODO: Implement __str__
+    def __str__(self):
+        return f"Vector({', '.join(str(c) for c in self.components)})"
 
-    # TODO: Implement properties
+    @property
+    def x(self):
+        return self.components[0]
 
-    # TODO: Implement dot product
+    @property
+    def y(self):
+        return self.components[1]
 
-    # TODO: Implement norm
+    @property
+    def z(self):
+        return self.components[2]
 
-    # TODO: Implement normalize
+    def dot(self, other):
+        return sum(
+            a * b for a, b in zip(self.components, other.components, strict=True)
+        )
 
-    # TODO: Implement cross product
+    def norm(self):
+        return math.sqrt(self.dot(self))
 
-    # TODO: Implement __add__
+    def normalize(self):
+        return self / self.norm()
 
-    # TODO: Implement __sub__ (subtraction)
+    def cross(self, other):
+        return Vector(
+            self.y * other.z - self.z * other.y,
+            self.z * other.x - self.x * other.z,
+            self.x * other.y - self.y * other.x,
+        )
 
-    # TODO: Implement division (which special function name is the correct one?)
+    def __add__(self, other):
+        return Vector(
+            *(a + b for a, b in zip(self.components, other.components, strict=True))
+        )
 
-    # TODO: Implement __mul__ (multiplication)
+    def __sub__(self, other):
+        return self + -other
 
-    # TODO: Try vector * scalar and scalar * vector
+    def __mul__(self, scalar):
+        return Vector(*(c * scalar for c in self.components))
 
-    # TODO: Implement __neg__ (additive inverse)
+    def __rmul__(self, scalar):
+        return self * scalar
 
-    # TODO: Implement __eq__
+    def __truediv__(self, scalar):
+        return self * (1 / scalar)
 
-    # TODO: Implement __getitem__
+    def __neg__(self):
+        return Vector(*(-c for c in self.components))
 
-    pass
+    def __eq__(self, other):
+        if not isinstance(other, Vector):
+            return NotImplemented
+        return self.components == other.components
+
+    def __getitem__(self, index):
+        return self.components[index]
