@@ -11,8 +11,8 @@ GRADES = {
 }
 
 
-def make_student(name, grades=[]):
-    return {"name": name, "grades": grades}
+def make_student(name, grades=None):
+    return {"name": name, "grades": grades if grades != None else []}
 
 
 def add_grade(student, grade):
@@ -21,7 +21,7 @@ def add_grade(student, grade):
 
 def average(grades):
     total = 0
-    for i in range(len(grades) - 1):
+    for i in range(len(grades)):
         total += grades[i]
     return total / len(grades)
 
