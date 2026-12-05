@@ -1,3 +1,5 @@
+NEW UPDATE FROM THE SOURCE
+
 # hs26-appi-01
 
 This is the repo of the Python Intermediate Course from November 28 and December 5.
